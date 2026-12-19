@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Strangers IU: anonymous one-to-one text chat. No sign-up, no profile, text only. 18+ only.">
+  <title>Strangers IU — Anonymous Text Chat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Strangers IU home">
+      <span class="brand-mark" aria-hidden="true">SI</span>
+      <span>Strangers IU</span>
+    </a>
+    <div class="online" aria-live="polite">
+      <span class="online-dot" aria-hidden="true"></span>
+      <span id="onlineCount">0</span> online
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Landing / safety gate -->
+    <section id="landingView" class="card hero">
+      <p class="eyebrow">Anonymous · Text only · No sign-up</p>
+      <h1>Talk to a stranger.<br>Stay a stranger.</h1>
+      <p class="lead">
+        Strangers IU connects you one-to-one with a random person for a
+        private text conversation in Bangla or English. No account, no
+        profile, no photos and no video.
+      </p>
+
+      <div class="features" aria-label="How it works">
+        <div><strong>1</strong><span>Confirm you are 18+</span></div>
+        <div><strong>2</strong><span>Get matched at random</span></div>
+        <div><strong>3</strong><span>Chat, or tap Next</span></div>
+      </div>
+
+      <label class="field-label" for="languageSelect">Preferred language</label>
+      <select id="languageSelect" class="select">
+        <option value="any">Bangla or English</option>
+        <option value="bn">Bangla</option>
+        <option value="en">English</option>
+      </select>
+
+      <label class="check-row">
+        <input id="ageCheck" type="checkbox">
+        <span>
+          I am at least 18 years old and I agree to the rules below.
+          I understand this is not a dating, therapy or emergency service.
+        </span>
+      </label>
+
+      <button id="startButton" class="primary-button" type="button" disabled>
+        Start chatting
+      </button>
+
+      <div class="rules">
+        <h2>Stay safe</h2>
+        <ul>
+          <li>Never share your name, address, phone number, social media, photos or money.</li>
+          <li>Be respectful. Harassment, threats, hate speech and sexual content involving minors are prohibited.</li>
+          <li>Use <strong>Next</strong> to leave instantly, or <strong>Report</strong> if someone breaks the rules.</li>
+          <li>In an emergency in Bangladesh, call <strong>999</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section id="chatView" class="card chat-card" hidden aria-label="Chat">
+      <div class="chat-toolbar">
+        <div>
+          <h2 id="chatStatus">Finding a stranger…</h2>
+          <p id="chatSubStatus">Please wait a moment.</p>
+        </div>
+        <div class="toolbar-actions">
+          <button id="reportButton" class="ghost-button danger" type="button" disabled>Report</button>
+          <button id="endButton" class="ghost-button" type="button">End</button>
+          <button id="nextButton" class="next-button" type="button">Next</button>
+        </div>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite" aria-label="Messages"></div>
+      <p id="typingIndicator" class="typing" hidden>Stranger is typing…</p>
+
+      <form id="messageForm" class="composer">
+        <label class="sr-only" for="messageInput">Type a message</label>
+        <input
+          id="messageInput"
+          type="text"
+          maxlength="1000"
+          autocomplete="off"
+          placeholder="Type a message…"
+          disabled
+        >
+        <button id="sendButton" class="primary-button send-button" type="submit" disabled>Send</button>
+      </form>
+      <p class="composer-note">Links, email addresses and phone numbers are masked automatically.</p>
+    </section>
+
+    <section class="info-grid" aria-label="About Strangers IU">
+      <article class="card info-card">
+        <h2>Private by design</h2>
+        <p>
+          This starter code relays messages in memory and does not save chat
+          history to a database. You are anonymous to the other person, but
+          no online service can promise complete invisibility.
+        </p>
+      </article>
+      <article class="card info-card">
+        <h2>Kindness first</h2>
+        <p>
+          Behind every stranger is a real person. A simple “Hello, how are
+          you?” is often the best opening line.
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Strangers IU · 18+ only · Text only · Be kind</p>
+    <details>
+      <summary>Terms and privacy summary</summary>
+      <p>
+        By using Strangers IU you agree not to harass, threaten, impersonate
+        or endanger anyone, and not to share personal contact details. The
+        operator may block users after reports or abuse. This summary is not
+        legal advice; replace it with reviewed terms and a privacy policy
+        before a public launch.
+      </p>
+    </details>
+  </footer>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
