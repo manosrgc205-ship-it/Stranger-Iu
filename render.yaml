@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: strangers-iu
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: ALLOW_SAME_IP_MATCH
+        value: "true"
